@@ -1,3 +1,31 @@
+DROP TABLE IF EXISTS Suppliers;
+
+DROP TABLE IF EXISTS Addresses;
+
+DROP TABLE IF EXISTS Cities;
+
+DROP TABLE IF EXISTS PostalCodes;
+
+DROP TABLE IF EXISTS AddressTypes;
+
+DROP TABLE IF EXISTS ContactPersons;
+
+DROP TABLE IF EXISTS PhoneNumbers;
+
+DROP TABLE IF EXISTS EmailAddresses;
+
+DROP TABLE IF EXISTS SalesOrders;
+
+DROP TABLE IF EXISTS Products;
+
+DROP TABLE IF EXISTS OrderItems;
+
+DROP TABLE IF EXISTS SuppliersAddresses;
+
+DROP TABLE IF EXISTS ContactsPhoneNumbers;
+
+DROP TABLE IF EXISTS ContactsEmail;
+
 CREATE TABLE Suppliers (
     Id INTEGER PRIMARY KEY AUTOINCREMENT,
     Name VARCHAR(30) NOT NULL
@@ -65,4 +93,36 @@ CREATE TABLE OrderItems (
     PRIMARY KEY (SaleId, ProductId),
     FOREIGN KEY (ProductId) REFERENCES Products (Id),
     FOREIGN KEY (SaleId) REFERENCES SalesOrders (Id)
+);
+
+------------------------------------------------
+
+CREATE TABLE SuppliersAddress (
+    SupplierId INTEGER,
+    AddressId INTEGER,
+    AddressTypeId INTEGER,
+    PRIMARY KEY (
+        SupplierId,
+        AddressId,
+        AddressTypeId
+    ),
+    FOREIGN KEY (SupplierId) REFERENCES Suppliers (Id),
+    FOREIGN KEY (AddressId) REFERENCES Addresses (Id),
+    FOREIGN KEY (AddressTypeId) REFERENCES AddressTypes (Id)
+);
+
+CREATE TABLE ContactsPhoneNumbers (
+    ContactId INTEGER,
+    PhoneId INTEGER,
+    PRIMARY KEY (ContactId, PhoneId),
+    FOREIGN KEY (ContactId) REFERENCES ContactPersons (Id),
+    FOREIGN KEY (PhoneId) REFERENCES PhoneNumbers (Id)
+);
+
+CREATE TABLE ContactsEmail (
+    ContactId INTEGER,
+    EmailId INTEGER,
+    PRIMARY KEY (ContactId, EmailId),
+    FOREIGN KEY (ContactId) REFERENCES ContactPersons (Id),
+    FOREIGN KEY (EmailId) REFERENCES EmailAddresses (Id)
 );
