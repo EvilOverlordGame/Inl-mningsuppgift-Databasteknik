@@ -97,6 +97,14 @@ CREATE TABLE OrderItems (
 
 ------------------------------------------------
 
+CREATE TABLE SuppliersContacts (
+    SupplierId INTEGER,
+    ContactId INTEGER,
+    PRIMARY KEY (SupplierId, ContactId),
+    FOREIGN KEY (SupplierId) REFERENCES Suppliers (Id),
+    FOREIGN KEY (ContactId) REFERENCES ContactPersons (Id)
+);
+
 CREATE TABLE SuppliersAddress (
     SupplierId INTEGER,
     AddressId INTEGER,
