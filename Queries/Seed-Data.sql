@@ -8,7 +8,7 @@ INSERT INTO
     Address (AddressLine, PostalCodeId)
 VALUES ('Storgatan 3', 1),
     ('Äpplevägen 6', 2),
-    ('Lejongatan', 3);
+    ('Lejongatan 2', 3);
 
 INSERT INTO
     Cities (City)
